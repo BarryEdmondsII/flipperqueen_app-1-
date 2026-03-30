@@ -22,7 +22,7 @@ def generate_contract_pdf(data, output_path):
     second_inst    = total * 0.30
     furn_budget    = total - 5850
 
-    W, H = letter  # 612 x 792
+    W, H = letter
 
     c = canvas.Canvas(output_path, pagesize=letter)
 
@@ -30,7 +30,6 @@ def generate_contract_pdf(data, output_path):
         bg = os.path.join(BASE_DIR, 'static', f'bg_page{page_num}.png')
         c.drawImage(bg, 0, 0, width=W, height=H)
 
-    # PAGE 1
     draw_bg(1)
     c.setFillColor(colors.black)
     c.setFont("Helvetica-Bold", 11)
@@ -43,7 +42,6 @@ def generate_contract_pdf(data, output_path):
     c.drawString(370, H - 691, start_date)
     c.showPage()
 
-    # PAGE 2
     draw_bg(2)
     c.setFillColor(colors.black)
     c.setFont("Helvetica-Bold", 10)
@@ -58,11 +56,9 @@ def generate_contract_pdf(data, output_path):
     c.drawString(210, H - 332, fmt(max(furn_budget, 0)))
     c.showPage()
 
-    # PAGE 3 — clauses only, no fill-ins
     draw_bg(3)
     c.showPage()
 
-    # PAGE 4
     draw_bg(4)
     c.setFillColor(colors.black)
     c.setFont("Helvetica", 10)
@@ -92,6 +88,26 @@ def generate_contract():
     finally:
         try: os.unlink(tmp.name)
         except: pass
+
+@app.route('/sales-tax', methods=['GET'])
+def sales_tax():
+    zip_code = request.args.get('zip', '')
+    if not zip_code or len(zip_code) < 5:
+        return jsonify({'error': 'Invalid zip code'}), 400
+    api_key = os.environ.get('API_NINJAS_KEY', '')
+    try:
+        res = http_requests.get(
+            f'https://api.api-ninjas.com/v1/salestax?zip_code={zip_code}',
+            headers={'X-Api-Key': api_key},
+            timeout=10
+        )
+        data = res.json()
+        if isinstance(data, list) and len(data) > 0:
+            rate = float(data[0].get('total_rate', 0.0875)) * 100
+            return jsonify({'rate': round(rate, 4), 'zip': zip_code})
+        return jsonify({'rate': 8.75, 'zip': zip_code, 'fallback': True})
+    except Exception as e:
+        return jsonify({'rate': 8.75, 'zip': zip_code, 'fallback': True})
 
 @app.route('/ai-proposal', methods=['POST'])
 def ai_proposal():
