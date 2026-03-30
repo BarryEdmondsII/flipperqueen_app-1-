@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>The Flipper Queen — Project Bid</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #B4997A;
+    --gold-dark: #8B6340;
+    --brown: #2C1A0E;
+    --cream: #FAF6F0;
+    --text: #1a1a1a;
+    --text-2: #555;
+    --text-3: #999;
+    --border: rgba(0,0,0,0.10);
+    --border-2: rgba(0,0,0,0.18);
+    --bg: #fff;
+    --bg-2: #f7f5f2;
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg-2);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── Header ── */
+  header {
+    background: var(--brown);
+    padding: 1.5rem 2rem;
+    text-align: center;
+  }
+  header .crown { font-size: 28px; }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: #F5ECD7;
+    letter-spacing: -0.3px;
+    margin-top: 4px;
+  }
+  header p { font-size: 13px; color: rgba(245,236,215,0.65); margin-top: 4px; }
+
+  /* ── Layout ── */
+  .container { max-width: 760px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+  /* ── Cards ── */
+  .card {
+    background: var(--bg);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    margin-bottom: 1.25rem;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  }
+
+  .card-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    margin-bottom: 1rem;
+  }
+
+  /* ── Grid ── */
+  .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+
+  /* ── Fields ── */
+  .field { display: flex; flex-direction: column; gap: 5px; }
+  .field label { font-size: 12px; font-weight: 500; color: var(--text-2); }
+  .field input, .field select, .field textarea {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    padding: 9px 11px;
+    border: 0.5px solid var(--border-2);
+    border-radius: var(--radius-sm);
+    background: var(--bg-2);
+    color: var(--text);
+    outline: none;
+    width: 100%;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    border-color: var(--gold);
+    background: #fff;
+  }
+  .field textarea { resize: vertical; min-height: 70px; }
+  .note { font-size: 12px; color: var(--text-3); margin-top: 5px; line-height: 1.5; }
+  .req { color: #C0763A; }
+
+  /* ── Checkboxes ── */
+  .checks { display: flex; flex-direction: column; gap: 8px; }
+  .chk-row {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 9px 12px;
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    background: var(--bg-2);
+    transition: background 0.15s;
+    font-size: 13px;
+  }
+  .chk-row:hover { background: #fff; }
+  .chk-row input[type=checkbox] { width: 15px; height: 15px; margin-top: 2px; accent-color: var(--gold-dark); flex-shrink: 0; }
+  .chk-row small { color: var(--text-3); font-size: 12px; }
+
+  /* ── Radio pills ── */
+  .radios { display: flex; gap: 8px; flex-wrap: wrap; }
+  .radio-pill {
+    display: flex; align-items: center; gap: 6px;
+    padding: 7px 13px;
+    border: 0.5px solid var(--border-2);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--text-2);
+    background: var(--bg-2);
+    transition: all 0.15s;
+    user-select: none;
+  }
+  .radio-pill.active { border-color: var(--gold); background: var(--cream); color: #6B4F2E; }
+  .radio-pill input { display: none; }
+
+  /* ── Bid preview ── */
+  .bid-preview {
+    background: var(--bg-2);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.25rem;
+    margin-top: 1rem;
+  }
+  .bid-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 5px 0;
+    font-size: 13px;
+    color: var(--text-2);
+    border-bottom: 0.5px solid var(--border);
+  }
+  .bid-row:last-child { border-bottom: none; }
+  .bid-row.base { color: var(--text); font-weight: 500; }
+  .bid-row.total { font-size: 15px; font-weight: 500; color: var(--text); padding-top: 10px; }
+  .bid-amount { font-weight: 500; color: var(--text); }
+
+  /* ── Buttons ── */
+  .btn-primary {
+    width: 100%;
+    padding: 14px;
+    background: var(--brown);
+    color: #F5ECD7;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.1s;
+    margin-top: 0.5rem;
+  }
+  .btn-primary:hover { opacity: 0.88; }
+  .btn-primary:active { transform: scale(0.99); }
+  .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+  /* ── Contract banner ── */
+  .contract-banner {
+    display: none;
+    align-items: center;
+    gap: 14px;
+    background: var(--cream);
+    border: 1.5px solid var(--gold);
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.25rem;
+    margin-top: 1.25rem;
+  }
+  .contract-banner.visible { display: flex; }
+  .contract-banner .icon { font-size: 24px; flex-shrink: 0; }
+  .contract-banner .text { flex: 1; }
+  .contract-banner .text strong { font-size: 14px; font-weight: 500; color: #5C3D1E; display: block; }
+  .contract-banner .text span { font-size: 13px; color: #8B6340; }
+  .btn-download {
+    padding: 9px 20px;
+    background: var(--brown);
+    color: #F5ECD7;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: opacity 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-download:hover { opacity: 0.85; }
+  .btn-download:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  /* ── Proposal result ── */
+  .result-box {
+    display: none;
+    background: var(--bg);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    margin-top: 1.25rem;
+  }
+  .result-box.visible { display: block; }
+  .result-header {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 1.25rem;
+    padding-bottom: 1rem;
+    border-bottom: 0.5px solid var(--border);
+  }
+  .result-icon {
+    width: 38px; height: 38px;
+    background: var(--cream);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; flex-shrink: 0;
+  }
+  .result-title { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 500; }
+  .result-sub { font-size: 12px; color: var(--text-3); margin-top: 2px; }
+  .result-body { font-size: 14px; line-height: 1.85; white-space: pre-wrap; }
+
+  /* ── Spinner ── */
+  .spinner {
+    display: inline-block; width: 15px; height: 15px;
+    border: 2px solid rgba(245,236,215,0.3);
+    border-top-color: #F5ECD7;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    vertical-align: middle; margin-right: 8px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ── Footer ── */
+  footer {
+    text-align: center;
+    margin-top: 2.5rem;
+    font-size: 12px;
+    color: var(--text-3);
+    line-height: 1.8;
+  }
+
+  @media (max-width: 540px) {
+    .g2, .g3 { grid-template-columns: 1fr; }
+    .contract-banner { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="crown">👑</div>
+  <h1>The Flipper Queen</h1>
+  <p>Interior Design &amp; Staging — Project Bid Request</p>
+</header>
+
+<div class="container">
+
+  <!-- Contact -->
+  <div class="card">
+    <div class="card-label">Contact information</div>
+    <div class="g2" style="margin-bottom:12px">
+      <div class="field"><label>Full name <span class="req">*</span></label><input type="text" id="fullName" placeholder="Jane Smith"/></div>
+      <div class="field"><label>Email address <span class="req">*</span></label><input type="email" id="email" placeholder="jane@email.com"/></div>
+    </div>
+    <div class="g2">
+      <div class="field"><label>Phone number</label><input type="tel" id="phone" placeholder="(808) 555-0100"/></div>
+      <div class="field"><label>Desired project start date <span class="req">*</span></label><input type="date" id="startDate"/></div>
+    </div>
+    <p class="note" style="margin-top:8px">* Project dates are scheduled in order of deposit receipt and cannot be guaranteed until confirmed.</p>
+  </div>
+
+  <!-- Property -->
+  <div class="card">
+    <div class="card-label">Property details</div>
+    <div class="field" style="margin-bottom:12px"><label>Property address <span class="req">*</span></label><input type="text" id="propertyAddress" placeholder="123 Main St, City, State, ZIP"/></div>
+    <div class="g3" style="margin-bottom:12px">
+      <div class="field"><label>Bedrooms <span class="req">*</span></label>
+        <select id="bedrooms" onchange="recalc()">
+          <option value="">Select</option>
+          <option value="2">2</option><option value="3">3</option>
+          <option value="4">4</option><option value="5">5</option>
+        </select>
+      </div>
+      <div class="field"><label>Bathrooms <span class="req">*</span></label>
+        <select id="bathrooms" onchange="recalc()">
+          <option value="">Select</option>
+          <option value="2">2</option><option value="2.5">2.5</option>
+          <option value="3">3</option><option value="3.5">3.5</option><option value="4+">4+</option>
+        </select>
+      </div>
+      <div class="field"><label>Total sq ft</label><input type="number" id="sqft" placeholder="e.g. 2400" min="100"/></div>
+    </div>
+    <div class="field"><label>Billing address <span class="req">*</span></label><input type="text" id="billingAddress" placeholder="Same as property or different"/></div>
+  </div>
+
+  <!-- Add-ons -->
+  <div class="card">
+    <div class="card-label">Bonus rooms &amp; add-ons <span style="text-transform:none;letter-spacing:0;font-size:11px;color:var(--text-3)">— each adds $3,000</span></div>
+    <div class="checks" id="addons">
+      <label class="chk-row"><input type="checkbox" value="Family Room" onchange="recalc()"/>Family room <small>+$3,000</small></label>
+      <label class="chk-row"><input type="checkbox" value="Second Dining Room" onchange="recalc()"/>Second dining room <small>+$3,000</small></label>
+      <label class="chk-row"><input type="checkbox" value="Loft" onchange="recalc()"/>Loft <small>+$3,000</small></label>
+      <label class="chk-row"><input type="checkbox" value="Backyard" onchange="recalc()"/>Backyard <small>+$3,000</small></label>
+      <label class="chk-row"><input type="checkbox" value="Studio" onchange="recalc()"/>Studio <small>+$3,000</small></label>
+      <label class="chk-row"><input type="checkbox" value="Library" onchange="recalc()"/>Library <small>+$3,000</small></label>
+    </div>
+  </div>
+
+  <!-- Travel & Duration -->
+  <div class="card">
+    <div class="card-label">Travel &amp; project duration</div>
+    <div class="field" style="margin-bottom:12px">
+      <label>Project location</label>
+      <div class="radios" id="travelGroup">
+        <label class="radio-pill active" onclick="selRadio(this,'travel','local')"><input type="radio" name="travel" value="local" checked/>Local (CA, under 300 mi)</label>
+        <label class="radio-pill" onclick="selRadio(this,'travel','ca300')"><input type="radio" name="travel" value="ca300"/>Within CA 300+ mi (+$500)</label>
+        <label class="radio-pill" onclick="selRadio(this,'travel','out')"><input type="radio" name="travel" value="out"/>Out of California (+$1,500)</label>
+      </div>
+    </div>
+    <div class="field">
+      <label>Estimated project duration (days)</label>
+      <input type="number" id="projDays" placeholder="e.g. 3" min="1" oninput="recalc()"/>
+      <p class="note">Projects over 4 days: +$500 per additional day.</p>
+    </div>
+  </div>
+
+  <!-- Furniture -->
+  <div class="card">
+    <div class="card-label">Existing furniture</div>
+    <div class="field">
+      <label>Will you leave existing furniture for the designer to incorporate?</label>
+      <div class="radios" id="furnGroup">
+        <label class="radio-pill" onclick="selRadio(this,'furn','yes')"><input type="radio" name="furn" value="yes"/>Yes</label>
+        <label class="radio-pill" onclick="selRadio(this,'furn','no')"><input type="radio" name="furn" value="no"/>No</label>
+        <label class="radio-pill" onclick="selRadio(this,'furn','some')"><input type="radio" name="furn" value="some"/>Some pieces</label>
+      </div>
+      <p class="note">All existing items must be approved by the designer.</p>
+    </div>
+    <div id="furnDetails" style="display:none;margin-top:10px">
+      <div class="field"><label>Describe furniture to keep</label><textarea id="furnDesc" placeholder="e.g. Sectional sofa, dining table..."></textarea></div>
+    </div>
+  </div>
+
+  <!-- Notes -->
+  <div class="card">
+    <div class="card-label">Additional notes (optional)</div>
+    <div class="field"><label>Anything else we should know?</label><textarea id="notes" placeholder="Style preferences, budget range, special requests..."></textarea></div>
+  </div>
+
+  <!-- Financing -->
+  <label class="chk-row" style="background:#fff;border:.5px solid var(--border);border-radius:var(--radius-sm);padding:1rem 1.25rem">
+    <input type="checkbox" id="financing"/>
+    <span><strong>I'm interested in Synchrony financing</strong><br><small style="color:var(--text-3)">Subject to credit approval. Barry will follow up with details.</small></span>
+  </label>
+
+  <!-- Live Bid Preview -->
+  <div class="card" style="margin-top:1.25rem">
+    <div class="card-label">Estimated bid breakdown</div>
+    <div class="bid-preview" id="bidPreview">
+      <div class="bid-row"><span style="color:var(--text-3)">Select bedrooms and bathrooms above to see your estimate.</span></div>
+    </div>
+  </div>
+
+  <button class="btn-primary" id="submitBtn" onclick="submitBid()">Generate bid proposal &amp; contract</button>
+
+  <!-- Contract ready banner -->
+  <div class="contract-banner" id="contractBanner">
+    <div class="icon">📄</div>
+    <div class="text">
+      <strong>Your Interior Design Agreement is ready</strong>
+      <span>Filled with your project details, costs &amp; payment schedule — ready to sign.</span>
+    </div>
+    <button class="btn-download" id="dlBtn" onclick="downloadContract()">Download Contract PDF</button>
+  </div>
+
+  <!-- AI Proposal -->
+  <div class="result-box" id="resultBox">
+    <div class="result-header">
+      <div class="result-icon">✦</div>
+      <div>
+        <div class="result-title">Your bid proposal</div>
+        <div class="result-sub">Calculated from 2026 Price List · Prepared by AI · Reviewed by Barry</div>
+      </div>
+    </div>
+    <div class="result-body" id="resultText"></div>
+  </div>
+
+  <footer>
+    Barry · Warehouse Manager · The Flipper Queen<br>
+    808-722-4031 · Barry@theflipperqueen.com · www.theflipperqueen.com<br>
+    325 S. Schnoor Ave. Unit #105, Madera, CA 93637
+  </footer>
+</div>
+
+<script>
+const PRICING = {
+  base: {'2':17850,'3':20850,'4':23850,'5':26850},
+  addon:3000, travelCA:500, travelOut:1500,
+  extraDay:500, extraThresh:4, taxRate:0.0875
+};
+
+let lastBid = null;
+
+const fmt = n => '$' + n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const get = id => (document.getElementById(id)?.value||'').trim();
+
+function calcBid() {
+  const beds = get('bedrooms'), baths = get('bathrooms');
+  if (!beds || !baths) return null;
+  const base = PRICING.base[beds];
+  if (!base) return null;
+  const addons = [...document.querySelectorAll('#addons input:checked')];
+  const addonTotal = addons.length * PRICING.addon;
+  const addonNames = addons.map(a => a.value);
+  const travel = document.querySelector('input[name="travel"]:checked')?.value || 'local';
+  const travelFee = travel==='ca300' ? PRICING.travelCA : travel==='out' ? PRICING.travelOut : 0;
+  const days = parseInt(get('projDays')) || 0;
+  const extraDays = Math.max(0, days - PRICING.extraThresh);
+  const durationFee = extraDays * PRICING.extraDay;
+  const subtotal = base + addonTotal + travelFee + durationFee;
+  const tax = subtotal * PRICING.taxRate;
+  const total = subtotal + tax;
+  return {base,addonTotal,addonNames,travelFee,durationFee,extraDays,subtotal,tax,total,beds,baths,travel,days};
+}
+
+function recalc() {
+  const b = calcBid();
+  const el = document.getElementById('bidPreview');
+  if (!b) {
+    el.innerHTML = '<div class="bid-row"><span style="color:var(--text-3)">Select bedrooms and bathrooms above to see your estimate.</span></div>';
+    return;
+  }
+  let r = `<div class="bid-row base"><span>${b.beds} bed / ${b.baths} bath base price</span><span class="bid-amount">${fmt(b.base)}</span></div>`;
+  if (b.addonTotal > 0) r += `<div class="bid-row"><span>Bonus rooms (${b.addonNames.join(', ')})</span><span class="bid-amount">+${fmt(b.addonTotal)}</span></div>`;
+  if (b.travelFee > 0) r += `<div class="bid-row"><span>Travel fee</span><span class="bid-amount">+${fmt(b.travelFee)}</span></div>`;
+  if (b.durationFee > 0) r += `<div class="bid-row"><span>Duration fee (${b.extraDays} extra day${b.extraDays>1?'s':''})</span><span class="bid-amount">+${fmt(b.durationFee)}</span></div>`;
+  r += `<div class="bid-row"><span>Subtotal</span><span class="bid-amount">${fmt(b.subtotal)}</span></div>`;
+  r += `<div class="bid-row"><span>Tax (8.75%)</span><span class="bid-amount">+${fmt(b.tax)}</span></div>`;
+  r += `<div class="bid-row total"><span>Estimated total</span><span>${fmt(b.total)}</span></div>`;
+  el.innerHTML = r;
+  lastBid = b;
+}
+
+function selRadio(el, name, value) {
+  document.querySelectorAll(`input[name="${name}"]`).forEach(r => r.closest('.radio-pill').classList.remove('active'));
+  el.classList.add('active');
+  if (name === 'furn') {
+    document.getElementById('furnDetails').style.display = (value==='yes'||value==='some') ? 'block' : 'none';
+  }
+  recalc();
+}
+
+async function submitBid() {
+  const required = ['fullName','email','propertyAddress','bedrooms','bathrooms','billingAddress','startDate'];
+  for (const id of required) {
+    const el = document.getElementById(id);
+    if (!el.value.trim()) {
+      el.style.borderColor = '#E24B4A';
+      el.focus();
+      setTimeout(() => el.style.borderColor = '', 2500);
+      return;
+    }
+  }
+  const b = calcBid();
+  if (!b) { alert('Please select bedrooms and bathrooms.'); return; }
+  lastBid = b;
+
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span>Generating proposal &amp; contract...';
+
+  document.getElementById('contractBanner').classList.add('visible');
+  document.getElementById('resultBox').classList.add('visible');
+  document.getElementById('resultText').textContent = 'Preparing your personalized proposal...';
+
+  const addonsStr = b.addonNames.length ? b.addonNames.join(', ') : 'None';
+  const travelStr = b.travelFee>0 ? (b.travel==='out'?'Out of state (+$1,500)':'Within CA 300+ mi (+$500)') : 'Local (no fee)';
+  const financing = document.getElementById('financing').checked;
+  const furnVal = document.querySelector('input[name="furn"]:checked')?.value || 'not specified';
+  const furnDesc = get('furnDesc');
+
+  const prompt = `You are Barry's AI assistant at The Flipper Queen, a professional interior design and staging company. Write a warm, professional bid proposal letter from Barry.
+
+CLIENT DETAILS:
+- Name: ${get('fullName')}
+- Email: ${get('email')}
+- Phone: ${get('phone')||'Not provided'}
+- Property: ${get('propertyAddress')}
+- Bedrooms: ${b.beds}, Bathrooms: ${b.baths}
+- Bonus Rooms: ${addonsStr}
+- Sq Ft: ${get('sqft')||'Not provided'}
+- Billing: ${get('billingAddress')}
+- Start Date: ${get('startDate')}
+- Existing Furniture: ${furnVal}${furnDesc?' – '+furnDesc:''}
+- Travel: ${travelStr}
+- Project Days: ${get('projDays')||'Not specified'}
+- Financing: ${financing?'Yes, interested in Synchrony':'No'}
+- Notes: ${get('notes')||'None'}
+
+BID BREAKDOWN (2026 Price List):
+- Base price (${b.beds}bd/${b.baths}ba): ${fmt(b.base)}
+${b.addonTotal>0?'- Bonus rooms: +'+fmt(b.addonTotal):''}
+${b.travelFee>0?'- Travel fee: +'+fmt(b.travelFee):''}
+${b.durationFee>0?'- Duration fee: +'+fmt(b.durationFee):''}
+- Subtotal: ${fmt(b.subtotal)}
+- Tax (8.75%): +${fmt(b.tax)}
+- TOTAL: ${fmt(b.total)}
+- First installment (70%, due before project): ${fmt(b.total*0.7)}
+- Second installment (30%, due at completion): ${fmt(b.total*0.3)}
+
+Write a 250-word warm, professional bid proposal letter. Include:
+1. Warm greeting using client's first name
+2. Confirm project scope
+3. Present the itemized bid total clearly
+4. Explain the 70/30 installment payment schedule
+5. Next steps: pay deposit to lock in date, designer will review existing furniture if applicable
+6. Note: date not guaranteed until deposit received
+7. Synchrony financing follow-up if requested
+8. Sign off: Barry | Warehouse Manager | The Flipper Queen | 808-722-4031 | Barry@theflipperqueen.com`;
+
+  try {
+    const res = await fetch('/ai-proposal', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({prompt})
+    });
+    const data = await res.json();
+    document.getElementById('resultText').textContent = data.text || 'Unable to generate proposal. Please contact Barry directly.';
+  } catch(e) {
+    document.getElementById('resultText').textContent = 'Error generating proposal. Please contact Barry at 808-722-4031.';
+  }
+
+  btn.disabled = false;
+  btn.innerHTML = 'Generate bid proposal &amp; contract';
+  document.getElementById('resultBox').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+async function downloadContract() {
+  const b = lastBid || calcBid();
+  if (!b) { alert('Please complete the form first.'); return; }
+
+  const dlBtn = document.getElementById('dlBtn');
+  dlBtn.disabled = true;
+  dlBtn.textContent = 'Generating...';
+
+  const payload = {
+    clientName:      get('fullName'),
+    clientAddress:   get('propertyAddress'),
+    billingAddress:  get('billingAddress'),
+    startDate:       get('startDate'),
+    subtotal:        b.subtotal,
+    tax:             b.tax,
+    taxRate:         8.75,
+    total:           b.total
+  };
+
+  try {
+    const res = await fetch('/generate-contract', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok) throw new Error('Server error');
+    const blob = await res.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `FlipperQueen_Agreement_${get('fullName').replace(/\s+/g,'_')}.pdf`;
+    a.click();
+    URL.revokeObjectURL(url);
+  } catch(e) {
+    alert('Error generating contract. Please try again or contact Barry.');
+  }
+
+  dlBtn.disabled = false;
+  dlBtn.textContent = 'Download Contract PDF';
+}
+</script>
+</body>
+</html>
